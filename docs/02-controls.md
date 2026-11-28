@@ -8,7 +8,7 @@
 |---|---|
 | **ML** | Main panel, left station: stick, B1–B6, X1 (lone, lower-left), X2/X3 (pair above the buttons) |
 | **MR** | Main panel, right station: stick, B1–B6, X1 (lone, lower-left) |
-| **E1 / E2** | End panels: stick, B1 (left), B2 (right) and **ST** (Start). E1 is the end on your **left** when you face the main panel. |
+| **E1 / E2** | End panels: stick, B1 (left), B2 (right) and **ST** (Start, below the stick). E1 is the end on your **left** when you face the main panel. |
 | **START-1 / START-2** | The 1P and 2P buttons on the front of the cabinet |
 | **TB** | Trackball |
 
@@ -28,7 +28,7 @@ Event numbers can change between boots or USB ports, so `custom.sh` finds the de
 
 ## How the keys were captured
 
-Every control was pressed in numbered order (1 → 38) while this was running. #39/#40 were added later; see [6 · Wiring](06-wiring-end-start-buttons.md).
+Every control was pressed in numbered order (1 → 38) while this was running. #39/#40 (the end-panel Start buttons) were added later; see [6 · End-panel Start buttons](06-wiring-end-start-buttons.md).
 
 ```bash
 evsieve --input /dev/input/event4 --print     # keys
@@ -54,7 +54,7 @@ evsieve --input /dev/input/event5 --print     # mouse buttons (#12/#13)
 | 13 | ML-X3 | mouse `btn:right` | | 32 | START-2 | `2` |
 | 14–17 | E1 stick | same as ML (`kp8/2/4/6`) | | 33–36 | E2 stick | same as MR (`r/f/d/g`) |
 | 18–19 | E1-B1/B2 | same as ML-B1/B2 | | 37–38 | E2-B1/B2 | same as MR-B1/B2 |
-| 39 | E1-ST | `1` (parallel with START-1) | | 40 | E2-ST | `2` (parallel with START-2) |
+| 39 | E1-ST | *to be tested* (P1 Start) | | 40 | E2-ST | *to be tested* (P2 Start) |
 
 What this shows:
 

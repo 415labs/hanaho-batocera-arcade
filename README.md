@@ -12,7 +12,7 @@ This repo has everything needed to turn a **Hanaho Games ArcadePC Mega Cocktail*
 | Computer | x86_64 laptop (Asus) running Batocera |
 | Encoder | Hanaho's original keyboard-style encoder. It has a PS/2 output, which goes through a PS/2-to-USB adapter (`PS2toUSB PS2toUSB Adapter`, USB `0e8f:0020`). |
 | Main panel | Two stations. **ML** (left) has a stick, 6 buttons, a lone button X1 and a top pair X2/X3. **MR** (right) has a stick, 6 buttons and a lone button X1. A trackball sits between them. |
-| End panels | **E1** and **E2**: each has 1 stick, 2 buttons and a **Start** button (ST), for cocktail-mode players |
+| End panels | **E1** and **E2**: each has 1 stick, 2 buttons and a **Start** button (ST) below the stick, for cocktail-mode players |
 | Cabinet front | **1P** and **2P** start buttons |
 
 ## How it works
@@ -40,7 +40,7 @@ This repo has everything needed to turn a **Hanaho Games ArcadePC Mega Cocktail*
 3. [Set up the two gamepads](docs/03-pad-setup.md): install `custom.sh`, check it works, and map controllers if needed
 4. [Cocktail mode and MAME settings](docs/04-cocktail-mode.md)
 5. [Troubleshooting and resets](docs/05-troubleshooting.md)
-6. [Wiring the extra Start buttons on the end panels](docs/06-wiring-end-start-buttons.md)
+6. [End-panel Start buttons](docs/06-wiring-end-start-buttons.md)
 
 ## Quick start (if Batocera is already installed)
 

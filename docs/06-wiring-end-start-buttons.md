@@ -1,24 +1,41 @@
-# 6 · Wiring the extra Start buttons on the end panels
+# 6 · End-panel Start buttons (E1-ST, E2-ST)
 
-Each end panel (E1 and E2) has a third button, **ST**, that wasn't connected. It is wired **in parallel with the matching Start button on the cabinet front**:
+Each end panel (E1 and E2) also has a **Start** button, **ST**, which sits **below the stick**. They are #39 and #40 on the control map, and they are meant to work as:
 
-| New button | Wired in parallel with | Key sent | Result |
-|---|---|---|---|
-| **E1-ST (#39)** | START-1, the 1P button on the front (#31) | `1` | P1 Start |
-| **E2-ST (#40)** | START-2, the 2P button on the front (#32) | `2` | P2 Start |
+| Button | Function |
+|---|---|
+| **E1-ST (#39)** | P1 Start |
+| **E2-ST (#40)** | P2 Start |
 
-The encoder can't tell which of the two parallel buttons was pressed, so it sends a key it already sends. **No software change is needed.** `custom.sh` already maps `1` and `2` to P1/P2 Start.
+## Step 1: find out what they send
 
-> **Which end is which?** E1 is the end whose stick controls **Player 1**, meaning it moves in the same way as the main panel's left stick (ML). If you aren't sure, run the `evsieve` test below. E1's stick sends `kp8/kp2/kp4/kp6`, and E2's sends `r/f/d/g`.
+```bash
+/userdata/system/custom.sh stop                # release the encoder so you can see the raw keys
+evsieve --input /dev/input/event4 --print       # event number: see reference/proc-bus-input-devices.txt
+```
 
-## What you need
+Press #39, then #40, then **Ctrl+C**, and run `/userdata/system/custom.sh start` again.
+
+| Result | What to do |
+|---|---|
+| #39 sends `key:1`, #40 sends `key:2` | Nothing. They already act as the 1P/2P Start buttons. |
+| They send some other key | Add that key to `P1_BTN` / `P2_BTN` in `scripts/custom.sh`, mapped to `start`. |
+| Nothing appears | The buttons aren't connected to the encoder. Wire them in parallel with the 1P/2P buttons, as described below. |
+
+> **Which end is which?** E1 is the end whose stick controls **Player 1**: its stick sends `kp8/kp2/kp4/kp6`. E2's stick sends `r/f/d/g`.
+
+## Step 2 (only if they send nothing): wire them in parallel with 1P/2P
+
+Wiring E1-ST in parallel with the 1P button (and E2-ST with 2P) makes the encoder send `1` / `2`, keys that `custom.sh` already maps to Start. No software change is needed.
+
+### What you need
 
 - About 2 × 2 m of hook-up wire per end, 22–24 AWG (two colours helps: one for signal, one for ground)
 - **4.8 mm (.187") female spade connectors**, which fit standard arcade micro-switches. Piggyback spades are the easiest option for tapping into an existing button.
 - Crimping tool, or a soldering iron and heat-shrink
 - Cable ties
 
-## How an arcade button is wired
+### How an arcade button is wired
 
 Each button's micro-switch has three terminals:
 
@@ -26,7 +43,7 @@ Each button's micro-switch has three terminals:
 - **NO** (normally open): goes to the **encoder input**. This is the signal wire.
 - **NC** (normally closed): **not used**. If you connect this one, the button will act as if it's always held down.
 
-## Steps (repeat for each end)
+### Steps (repeat for each end)
 
 1. **Turn everything off and unplug it.** That includes the laptop and the power to the cabinet.
 2. **Open the cabinet front** and find the back of the **1P** start button (for E1), or **2P** (for E2). You'll see two wires:
@@ -38,7 +55,7 @@ Each button's micro-switch has three terminals:
 6. **At the ST button:** connect the signal wire to **NO** and the ground wire to **COM**. Leave NC empty.
 7. Close everything up, power on, and test.
 
-## Test
+### Test after wiring
 
 ```bash
 /userdata/system/custom.sh stop                # release the encoder so you can see the raw keys
