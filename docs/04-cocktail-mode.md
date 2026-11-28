@@ -28,7 +28,7 @@ The players' seats then work like this:
 | Main panel, right | MR | P2 |
 | End 2 | E2 (same keys as MR) | P2 |
 
-Coin and Start for both players are on the main panel and the cabinet front: **#30** is P2's coin, **#31/#32** are the 1P/2P start buttons, and **#12/#13** are P1's coin and start.
+End-panel players have their own **Start** button (**E1-ST**, **E2-ST**), so they can join without leaving their seat. Coins are on the main panel: **#12** or **#11** for P1, and **#30** for P2.
 
 ## Screen orientation
 

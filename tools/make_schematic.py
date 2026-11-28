@@ -3,7 +3,7 @@
 import subprocess
 from xml.sax.saxutils import escape
 
-W, H = 1800, 2640
+W, H = 1800, 2710
 FONT = "Inter, DejaVu Sans, sans-serif"
 
 COL = {
@@ -27,7 +27,8 @@ SEQ_ORDER = (
     [f"E1-{d}" for d in ("UP","DN","LT","RT")] + ["E1-B1","E1-B2"] +
     [f"MR-{d}" for d in ("UP","DN","LT","RT")] + [f"MR-B{i}" for i in range(1,7)] + ["MR-X1"] +
     ["START-1","START-2"] +
-    [f"E2-{d}" for d in ("UP","DN","LT","RT")] + ["E2-B1","E2-B2"]
+    [f"E2-{d}" for d in ("UP","DN","LT","RT")] + ["E2-B1","E2-B2"] +
+    ["E1-ST", "E2-ST"]            # extra end-panel buttons, wired in parallel with START-1 / START-2
 )
 SEQ = {cid: i + 1 for i, cid in enumerate(SEQ_ORDER)}
 
@@ -43,6 +44,8 @@ KEYS = {"ML-UP": "kp8", "ML-DN": "kp2", "ML-LT": "kp4", "ML-RT": "kp6",
 for _i, _d in enumerate(["UP","DN","LT","RT","B1","B2"]):
     KEYS[f"E1-{_d}"] = _k1[_i] + "  = ML"
     KEYS[f"E2-{_d}"] = _k2[_i] + "  = MR"
+KEYS["E1-ST"] = "1  = START-1"
+KEYS["E2-ST"] = "2  = START-2"
 
 def badge(x, y, n, color):
     add(f'<circle cx="{x}" cy="{y}" r="19" fill="#fde047" stroke="#0b0b0b" stroke-width="3"/>')
@@ -191,13 +194,17 @@ for i, (code, name) in enumerate([("E1", "End 1"), ("E2", "End 2")]):
     ex = 60 + i * 860
     add(f'<rect x="{ex}" y="{ey+30}" width="820" height="300" rx="20" fill="{PANEL}" stroke="{PANEL_EDGE}" stroke-width="6"/>')
     c = COL[code]
-    button(ex + 170, ey + 180, "B1", c, r=40, cid=f"{code}-B1")
-    stick(ex + 410, ey + 170, code, c, scale=1.0)
-    button(ex + 650, ey + 180, "B2", c, r=40, cid=f"{code}-B2")
+    button(ex + 130, ey + 180, "B1", c, r=40, cid=f"{code}-B1")
+    stick(ex + 360, ey + 170, code, c, scale=1.0)
+    button(ex + 590, ey + 180, "B2", c, r=40, cid=f"{code}-B2")
+    button(ex + 735, ey + 180, "ST", c, r=36, fill="#f3f4f6", txt="#111", cid=f"{code}-ST")
+    text(ex + 735, ey + 250, "START", size=15, weight=800, fill="#e5e7eb", anchor="middle")
     tag(ex + 20, ey + 46, code, name, c)
+text(60, ey + 360, "ST position drawn approximately. ST is wired in parallel with the 1P / 2P start button on the cabinet front.",
+     size=17, fill=MUTED)
 
 # ---------------------------------------------------------------- mapping sheet
-ty0 = ey + 380
+ty0 = ey + 410
 text(60, ty0, "4 · MAPPING SHEET  —  final (implemented in /userdata/system/custom.sh)",
      size=24, weight=800, fill=MUTED)
 
@@ -216,6 +223,7 @@ def station_rows(code, pad, kind):
     else:
         rows.append((f"{code}-B1", "Left button", f"{pad} south (B) · MAME B1"))
         rows.append((f"{code}-B2", "Right button", f"{pad} east (A) · MAME B2"))
+        rows.append((f"{code}-ST", "Extra button", f"{pad} start"))
     return rows
 
 left = station_rows("ML", "P1", "main") + [
