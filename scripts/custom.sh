@@ -14,14 +14,14 @@ KBD_NAME="PS2toUSB PS2toUSB Adapter"
 MOUSE_NAME="PS2toUSB PS2toUSB Adapter Mouse"
 LOG=/var/log/hanaho-pads.log
 
-# ---- Pad 1 = ML (#1-13) + E1 (#14-19) + START-1 (#31) ---------------
+# ---- Pad 1 = ML (#1-13) + E1 (#14-19, #39) + START-1 (#31) ---------
 P1_HAT="kp8:hat0y:-1 kp2:hat0y:1 kp4:hat0x:-1 kp6:hat0x:1"
-P1_BTN="leftctrl:south leftalt:east space:west leftshift:north z:tl x:tr c:select 1:start"
+P1_BTN="leftctrl:south leftalt:east space:west leftshift:north z:tl x:tr c:select 1:start 3:start"   # 3 = E1-ST (#39)
 P1_MOUSE="left:select right:start"          # #12 = select/hotkey, #13 = start
 
-# ---- Pad 2 = MR (#20-30) + E2 (#33-38) + START-2 (#32) --------------
+# ---- Pad 2 = MR (#20-30) + E2 (#33-38, #40) + START-2 (#32) --------
 P2_HAT="r:hat0y:-1 f:hat0y:1 d:hat0x:-1 g:hat0x:1"
-P2_BTN="a:south s:east q:west w:north e:tl leftbrace:tr rightbrace:select 2:start"
+P2_BTN="a:south s:east q:west w:north e:tl leftbrace:tr rightbrace:select 2:start 4:start"           # 4 = E2-ST (#40)
 
 OUT_CAPS="abs:hat0x abs:hat0y btn:south btn:east btn:west btn:north btn:tl btn:tr btn:select btn:start"
 

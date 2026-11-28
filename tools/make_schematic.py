@@ -44,8 +44,8 @@ KEYS = {"ML-UP": "kp8", "ML-DN": "kp2", "ML-LT": "kp4", "ML-RT": "kp6",
 for _i, _d in enumerate(["UP","DN","LT","RT","B1","B2"]):
     KEYS[f"E1-{_d}"] = _k1[_i] + "  = ML"
     KEYS[f"E2-{_d}"] = _k2[_i] + "  = MR"
-KEYS["E1-ST"] = "? test"
-KEYS["E2-ST"] = "? test"
+KEYS["E1-ST"] = "3"
+KEYS["E2-ST"] = "4"
 
 def badge(x, y, n, color):
     add(f'<circle cx="{x}" cy="{y}" r="19" fill="#fde047" stroke="#0b0b0b" stroke-width="3"/>')

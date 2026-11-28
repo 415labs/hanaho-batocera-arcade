@@ -24,7 +24,7 @@ The Hanaho encoder outputs PS/2, so it connects to the laptop through a PS/2-to-
 | `PS2toUSB PS2toUSB Adapter Mouse` | event5 | Trackball, and the **top pair #12/#13**, which are wired as the left and right mouse buttons |
 | `…System Control` / `…Consumer Control` | event6/7 | Unused |
 
-Event numbers can change between boots or USB ports, so `custom.sh` finds the devices **by name**.
+Event numbers **do** change between boots (the keyboard device has been seen as both event4 and event5), so `custom.sh` finds the devices **by name**.
 
 ## How the keys were captured
 
@@ -54,7 +54,7 @@ evsieve --input /dev/input/event5 --print     # mouse buttons (#12/#13)
 | 13 | ML-X3 | mouse `btn:right` | | 32 | START-2 | `2` |
 | 14–17 | E1 stick | same as ML (`kp8/2/4/6`) | | 33–36 | E2 stick | same as MR (`r/f/d/g`) |
 | 18–19 | E1-B1/B2 | same as ML-B1/B2 | | 37–38 | E2-B1/B2 | same as MR-B1/B2 |
-| 39 | E1-ST | *to be tested* (P1 Start) | | 40 | E2-ST | *to be tested* (P2 Start) |
+| 39 | E1-ST | `3` | | 40 | E2-ST | `4` |
 
 What this shows:
 
@@ -73,5 +73,7 @@ What this shows:
 | #12 | P1 select (**Hotkey**) | Coin |
 | #13, START-1, E1-ST | P1 start | P1 Start |
 | START-2, E2-ST | P2 start | P2 Start |
+
+E1-ST/E2-ST send MAME's P3/P4 Start keys (`3`/`4`); `custom.sh` turns them into P1/P2 Start.
 
 **Next:** [3 · Set up the two gamepads](03-pad-setup.md)

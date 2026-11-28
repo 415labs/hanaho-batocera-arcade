@@ -1,30 +1,18 @@
 # 6 · End-panel Start buttons (E1-ST, E2-ST)
 
-Each end panel (E1 and E2) also has a **Start** button, **ST**, which sits **below the stick**. They are #39 and #40 on the control map, and they are meant to work as:
+Each end panel has a **Start** button (**ST**) below its stick: #39 on E1 and #40 on E2. They are already wired to the encoder:
 
-| Button | Function |
-|---|---|
-| **E1-ST (#39)** | P1 Start |
-| **E2-ST (#40)** | P2 Start |
+| Button | Encoder key | Mapped by `custom.sh` to |
+|---|---|---|
+| **E1-ST (#39)** | `3` (MAME P3 Start) | P1 Start |
+| **E2-ST (#40)** | `4` (MAME P4 Start) | P2 Start |
 
-## Step 1: find out what they send
+The keys were found with `evsieve --input /dev/input/eventX --print`. The event number of the encoder's keyboard device can change after a reboot, so check `cat /proc/bus/input/devices` for the current one.
 
-```bash
-/userdata/system/custom.sh stop                # release the encoder so you can see the raw keys
-evsieve --input /dev/input/event4 --print       # event number: see reference/proc-bus-input-devices.txt
-```
+---
 
-Press #39, then #40, then **Ctrl+C**, and run `/userdata/system/custom.sh start` again.
+## Appendix: if an end-panel button ever sends nothing
 
-| Result | What to do |
-|---|---|
-| #39 sends `key:1`, #40 sends `key:2` | Nothing. They already act as the 1P/2P Start buttons. |
-| They send some other key | Add that key to `P1_BTN` / `P2_BTN` in `scripts/custom.sh`, mapped to `start`. |
-| Nothing appears | The buttons aren't connected to the encoder. Wire them in parallel with the 1P/2P buttons, as described below. |
-
-> **Which end is which?** E1 is the end whose stick controls **Player 1**: its stick sends `kp8/kp2/kp4/kp6`. E2's stick sends `r/f/d/g`.
-
-## Step 2 (only if they send nothing): wire them in parallel with 1P/2P
 
 Wiring E1-ST in parallel with the 1P button (and E2-ST with 2P) makes the encoder send `1` / `2`, keys that `custom.sh` already maps to Start. No software change is needed.
 
